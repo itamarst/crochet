@@ -10,17 +10,13 @@ from ._eventloop import (
     EventualResult, EventLoop, _store, ReactorStopped
 )
 from ._eventloop import TimeoutError  # pylint: disable=redefined-builtin
-from ._version import get_versions
+from ._version import __version__
 
 if platform.type == "posix":
     from twisted.internet.process import reapAllProcesses
 else:
     # waitpid() is only necessary on POSIX:
     def reapAllProcesses(): pass
-
-
-__version__ = get_versions()['version']
-del get_versions
 
 
 def _importReactor():

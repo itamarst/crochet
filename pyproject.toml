@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools", "setuptools-scm"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crochet"
+description = "Use Twisted anywhere!"
+requires-python = ">=3.11.0"
+authors = [{name = "Itamar Turner-Trauring"}]
+license = "MIT"
+dependencies = ["twisted", "wrapt"]
+classifiers = [
+        'Intended Audience :: Developers',
+        'Operating System :: OS Independent',
+        'Programming Language :: Python',
+        'Programming Language :: Python :: 3.11',
+        'Programming Language :: Python :: 3.12',
+        'Programming Language :: Python :: 3.13',
+        'Programming Language :: Python :: 3.14',
+        'Programming Language :: Python :: 3.15',
+        'Programming Language :: Python :: Implementation :: CPython',
+        'Programming Language :: Python :: Implementation :: PyPy',
+    ]
+dynamic = ["version", "readme"]
+
+[project.urls]
+Homepage = "https://github.com/itamarst/crochet"
+
+[tool.setuptools]
+packages = ["crochet", "crochet.tests"]
+
+[tool.setuptools_scm]
+version_file = "crochet/_version.py"
