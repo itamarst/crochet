@@ -4,12 +4,16 @@ Tests for crochet.mypy.
 from tempfile import NamedTemporaryFile
 from textwrap import dedent, indent
 from unittest import TestCase, skipUnless
+import sys
 
-try:
-    import mypy.api
-    MYPY_AVAILABLE = True
-except ImportError:
+if hasattr(sys, "pypy_version_info"):
     MYPY_AVAILABLE = False
+else:
+    try:
+        import mypy.api
+        MYPY_AVAILABLE = True
+    except ImportError:
+        MYPY_AVAILABLE = False
 
 MYPY_CONFIG = dedent(
     """\
