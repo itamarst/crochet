@@ -8,15 +8,15 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-python@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: 3.11
       - run: |
           pip install --upgrade wheel
           python setup.py sdist
           pip wheel -w dist/ --no-deps .
-      - uses: actions/upload-artifact@v3
+      - uses: actions/upload-artifact@v7
         with:
           path: ./dist
 
@@ -28,7 +28,7 @@ jobs:
       # IMPORTANT: this permission is mandatory for trusted publishing
       id-token: write
     steps:
-      - uses: actions/download-artifact@v3
+      - uses: actions/download-artifact@v7
       - run: |
           ls -R
       - name: Publish package distributions to PyPI
